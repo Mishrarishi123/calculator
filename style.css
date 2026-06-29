@@ -1,0 +1,359 @@
+/* ==========================
+   GOOGLE FONT (Optional)
+========================== */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* ==========================
+   RESET
+========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+/* ==========================
+   BODY
+========================== */
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    overflow:hidden;
+    font-family:'Poppins',sans-serif;
+
+    background:
+    linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+}
+
+/* Animated background glow */
+
+body::before,
+body::after{
+    content:"";
+    position:fixed;
+    width:420px;
+    height:420px;
+    border-radius:50%;
+    filter:blur(120px);
+    z-index:-1;
+}
+
+body::before{
+    background:#ff8a00;
+    top:-120px;
+    left:-120px;
+    animation:move1 8s ease-in-out infinite alternate;
+}
+
+body::after{
+    background:#00d4ff;
+    bottom:-150px;
+    right:-120px;
+    animation:move2 10s ease-in-out infinite alternate;
+}
+
+/* ==========================
+   CALCULATOR
+========================== */
+
+#calculator{
+
+    position:relative;
+
+    width:min(95vw,380px);
+
+    border-radius:30px;
+
+    overflow:hidden;
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(20px);
+    -webkit-backdrop-filter:blur(20px);
+
+    border:1px solid rgba(255,255,255,.12);
+
+    box-shadow:
+    0 30px 60px rgba(0,0,0,.45),
+    inset 0 1px 1px rgba(255,255,255,.15);
+
+    animation:float 5s ease-in-out infinite;
+}
+
+/* Glass Shine */
+
+#calculator::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:-40%;
+    left:-70%;
+
+    width:60%;
+    height:180%;
+
+    background:linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,255,255,.18),
+    transparent
+    );
+
+    transform:rotate(25deg);
+
+    animation:shine 6s linear infinite;
+}
+
+/* ==========================
+   DISPLAY
+========================== */
+
+#display{
+
+    width:100%;
+
+    border:none;
+    outline:none;
+
+    padding:28px 24px;
+
+    font-size:clamp(2rem,6vw,3rem);
+
+    text-align:right;
+
+    color:white;
+
+    background:rgba(255,255,255,.08);
+
+    letter-spacing:2px;
+
+    font-weight:600;
+
+}
+
+/* ==========================
+   KEYS
+========================== */
+
+#keys{
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:16px;
+
+    padding:22px;
+
+}
+
+/* ==========================
+   BUTTONS
+========================== */
+
+button{
+
+    width:100%;
+
+    aspect-ratio:1;
+
+    border:none;
+
+    border-radius:22px;
+
+    cursor:pointer;
+
+    color:white;
+
+    font-size:clamp(1.3rem,3vw,1.9rem);
+
+    font-weight:600;
+
+    background:
+    linear-gradient(
+    145deg,
+    rgba(255,255,255,.18),
+    rgba(255,255,255,.05)
+    );
+
+    backdrop-filter:blur(12px);
+
+    box-shadow:
+
+    8px 8px 18px rgba(0,0,0,.45),
+
+    -3px -3px 6px rgba(255,255,255,.05),
+
+    inset 1px 1px rgba(255,255,255,.15);
+
+    transition:.25s ease;
+
+}
+
+/* Hover */
+
+button:hover{
+
+    transform:
+    translateY(-6px)
+    scale(1.04);
+
+    background:
+    linear-gradient(
+    145deg,
+    rgba(255,255,255,.25),
+    rgba(255,255,255,.08)
+    );
+
+    box-shadow:
+
+    12px 12px 22px rgba(0,0,0,.45),
+
+    0 0 15px rgba(255,255,255,.18);
+
+}
+
+/* Click */
+
+button:active{
+
+    transform:
+    translateY(3px)
+    scale(.96);
+
+    box-shadow:
+
+    inset 5px 5px 12px rgba(0,0,0,.45);
+
+}
+
+/* ==========================
+   OPERATOR BUTTONS
+========================== */
+
+.operator-btn{
+
+    background:
+    linear-gradient(
+    145deg,
+    #ffb347,
+    #ff7b00
+    );
+
+    box-shadow:
+
+    0 12px 25px rgba(255,140,0,.45),
+
+    inset 1px 1px rgba(255,255,255,.3);
+
+}
+
+.operator-btn:hover{
+
+    background:
+    linear-gradient(
+    145deg,
+    #ffc76b,
+    #ff8f1f
+    );
+
+    transform:
+    translateY(-6px)
+    scale(1.05);
+
+    box-shadow:
+
+    0 18px 35px rgba(255,140,0,.55);
+
+}
+
+.operator-btn:active{
+
+    transform:
+    translateY(3px)
+    scale(.96);
+
+}
+
+/* ==========================
+   RESPONSIVE
+========================== */
+
+@media(max-width:480px){
+
+    #calculator{
+
+        width:100%;
+
+        max-width:340px;
+
+    }
+
+    #keys{
+
+        gap:12px;
+
+        padding:18px;
+
+    }
+
+}
+
+@media(max-width:360px){
+
+    #calculator{
+
+        max-width:300px;
+
+    }
+
+    #keys{
+
+        gap:10px;
+
+        padding:15px;
+
+    }
+
+}
+
+/* ==========================
+   ANIMATIONS
+========================== */
+
+@keyframes float{
+
+    0%,100%{
+        transform:translateY(0px);
+    }
+
+    50%{
+        transform:translateY(-8px);
+    }
+
+}
+
+@keyframes shine{
+
+    100%{
+        left:140%;
+    }
+
+}
+
+@keyframes move1{
+
+    to{
+        transform:
+        translate(120px,120px);
+    }
+
+}
+
